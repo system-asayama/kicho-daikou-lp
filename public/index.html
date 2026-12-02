@@ -1,27 +1,567 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>kicho-daikou-lp</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI',
-            sans-serif; margin: 0; min-height: 100vh;
-            display: grid; place-items: center;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: #fff; }
-    .card { background: rgba(255,255,255,.1); backdrop-filter: blur(10px);
-             padding: 3rem 4rem; border-radius: 16px; text-align: center;
-             box-shadow: 0 20px 60px rgba(0,0,0,.2); }
-    h1 { font-size: 3rem; margin: 0; }
-    p { margin: 1rem 0 0; opacity: .85; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>記帳代行は1仕訳22円から｜月額基本料0円・アップするだけ｜かんたん激安記帳代行</title>
+<meta name="description" content="税理士法人OKS岡山が運営する記帳代行。1仕訳22円〜・初期費用0円・月額基本料0円。領収書や通帳を専用フォルダにアップするだけ、または郵送するだけ。個人事業主・法人ともに全国オンライン対応。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!--
+  ================================================================
+  広告用ランディングページ（LP）
+  - 内容は本サイト kichou-daikou-homepage の static/index.html と同じ（料金・FAQ・運営情報）
+  - 申し込み・問い合わせは本サイトへ送る（このLPは静的ページでフォームの保存先がないため）
+      申し込み：SITE + /signup   無料相談：SITE + /#contact
+  - 料金を変えたら、下の <script> のシミュレーター数値も合わせて変更
+  - 税理士会の広告ルールにより、他の税理士・記帳代行会社と比べる表現・「最安値」は使わない
+    （本サイトの比較表は「税理士会に確認してから使う」扱いのため、LPには載せていない）
+  ================================================================
+-->
+<style>
+:root{
+  --navy:#0f2a4a; --navy-2:#1b3d66; --ink:#1d2733; --muted:#5b6878;
+  --line:#e3e8ef; --bg-soft:#f4f7fb;
+  --accent:#ff6a1a; --accent-dark:#e0560b; --accent-soft:#fff1e8;
+  --yellow:#ffd23f; --green:#14a06f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.soft{background:var(--bg-soft)}
+.center{text-align:center}
+.mark{background:linear-gradient(transparent 60%,var(--yellow) 60%)}
+.orange{color:var(--accent)}
+
+/* section heading */
+.sh{text-align:center;margin-bottom:40px}
+.sh .en{display:block;font-size:13px;font-weight:900;letter-spacing:.2em;color:var(--accent)}
+.sh h2{margin:6px 0 0;font-size:clamp(24px,4vw,36px);line-height:1.45;font-weight:900;color:var(--navy);word-break:keep-all;overflow-wrap:anywhere}
+.sh p{margin:14px auto 0;color:var(--muted);max-width:680px}
+
+/* header */
+header.lp{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;color:var(--navy);text-decoration:none}
+.logo small{display:block;font-size:10px;font-weight:500;color:var(--muted);line-height:1.2}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.hd-right{display:flex;align-items:center;gap:16px}
+.hd-tel{text-decoration:none;text-align:right;line-height:1.2}
+.hd-tel b{display:block;font-size:22px;color:var(--navy);font-weight:900}
+.hd-tel span{font-size:11px;color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 28px;border-radius:999px;font-weight:900;text-decoration:none;font-size:17px;transition:.15s;line-height:1.4;text-align:center}
+.btn-main{background:var(--accent);color:#fff;box-shadow:0 5px 0 var(--accent-dark)}
+.btn-main:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--accent-dark)}
+.btn-sub{background:var(--green);color:#fff;box-shadow:0 5px 0 #0d7a54}
+.btn-sub:hover{transform:translateY(2px);box-shadow:0 3px 0 #0d7a54}
+.btn-sm{padding:10px 18px;font-size:14px}
+.btn small{display:block;font-size:12px;font-weight:700;opacity:.9}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,26,.3),transparent 70%)}
+.hero .wrap{position:relative;z-index:1}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.hero-tags span{background:#fff;color:var(--navy);font-weight:900;font-size:13px;padding:4px 14px;border-radius:4px}
+.hero-tags span.o{background:var(--accent);color:#fff}
+.hero h1{margin:0;font-size:clamp(30px,6vw,58px);line-height:1.3;font-weight:900;word-break:keep-all;overflow-wrap:anywhere}
+.hero h1 .big{font-size:1.45em;color:var(--yellow);letter-spacing:-.02em}
+.hero .lead{font-size:clamp(15px,2vw,18px);margin:20px 0 0;opacity:.95;max-width:640px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px;max-width:600px}
+.badge{background:#fff;color:var(--navy);border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);border:4px solid var(--yellow);padding:8px}
+.badge span{font-size:clamp(11px,1.6vw,14px);font-weight:700;line-height:1.3}
+.badge b{font-size:clamp(26px,5vw,46px);font-weight:900;color:var(--accent);line-height:1.1}
+.badge b small{font-size:.45em}
+.hero-note{font-size:12px;opacity:.75;margin-top:18px}
+
+/* CTA block */
+.cta{background:var(--accent-soft);padding:40px 0;border-top:4px solid var(--accent);border-bottom:4px solid var(--accent)}
+.cta.dark{background:var(--navy);color:#fff;border-color:var(--yellow)}
+.cta-head{text-align:center;font-weight:900;font-size:clamp(18px,3vw,24px);margin:0 0 6px;color:var(--navy)}
+.cta.dark .cta-head{color:#fff}
+.cta-sub{text-align:center;margin:0 0 22px;font-size:14px;color:var(--muted)}
+.cta.dark .cta-sub{color:rgba(255,255,255,.8)}
+.cta-btns{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.cta-btns .btn{width:100%;padding:18px 16px}
+.tel-box{background:#fff;border:3px solid var(--navy);border-radius:16px;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;color:var(--navy)}
+.tel-box span{font-size:12px;font-weight:700}
+.tel-box b{font-size:clamp(24px,4vw,32px);font-weight:900;line-height:1.2}
+.tel-box small{font-size:11px;color:var(--muted)}
+.cta-btns .full{grid-column:1/-1}
+
+/* problems */
+.problems{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:820px;margin:0 auto}
+.problem{background:#fff;border:2px solid var(--line);border-radius:12px;padding:16px 18px 16px 52px;position:relative;font-weight:700}
+.problem::before{content:"✓";position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:4px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px}
+.solve{text-align:center;margin-top:40px}
+.solve .arrow{width:0;height:0;border-left:60px solid transparent;border-right:60px solid transparent;border-top:36px solid var(--accent);margin:0 auto 20px}
+.solve p{margin:0;font-size:clamp(20px,3.6vw,30px);font-weight:900;color:var(--navy);line-height:1.5}
+
+/* reasons */
+.reason{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;background:#fff;border-radius:16px;padding:28px;margin-bottom:20px;box-shadow:0 6px 24px rgba(15,42,74,.08)}
+.reason .no{background:var(--navy);color:#fff;border-radius:50%;width:120px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.reason .no span{font-size:12px;font-weight:700;letter-spacing:.15em}
+.reason .no b{font-size:44px;font-weight:900;color:var(--yellow)}
+.reason h3{margin:0 0 8px;font-size:clamp(19px,2.8vw,24px);color:var(--navy);line-height:1.45}
+.reason p{margin:0;color:var(--muted)}
+
+/* price */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.plan{border:3px solid var(--line);border-radius:20px;padding:36px 26px 28px;position:relative;background:#fff;display:flex;flex-direction:column}
+.plan.rec{border-color:var(--accent);box-shadow:0 14px 40px rgba(255,106,26,.18)}
+.plan .tag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-weight:900;font-size:14px;padding:4px 18px;border-radius:999px;white-space:nowrap}
+.plan .tag.n{background:var(--navy)}
+.plan h3{margin:0;text-align:center;color:var(--navy);font-size:22px}
+.plan .for{text-align:center;font-size:13px;color:var(--muted)}
+.plan .price{text-align:center;margin:12px 0 4px;color:var(--accent);font-weight:900;line-height:1}
+.plan .price b{font-size:72px;letter-spacing:-.02em}
+.plan .price small{font-size:18px;color:var(--navy)}
+.plan .sub{text-align:center;font-size:13px;color:var(--muted);margin-bottom:16px}
+.plan ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
+.plan li{padding:8px 0 8px 26px;border-bottom:1px dashed var(--line);position:relative;font-size:15px}
+.plan li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:900}
+.plan .btn{width:100%}
+.examples{margin-top:32px;background:var(--bg-soft);border-radius:16px;padding:24px}
+.examples h4{margin:0 0 12px;color:var(--navy)}
+.examples table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+.examples th,.examples td{padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.examples th{text-align:left;font-weight:500}
+.examples td{text-align:right;font-weight:900;color:var(--accent-dark)}
+.examples thead td{color:var(--navy);font-size:13px}
+.bundle{margin-top:28px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:20px;padding:28px;text-align:center}
+.bundle .lbl{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:900;font-size:13px;padding:2px 14px;border-radius:999px}
+.bundle h3{margin:10px 0 8px;font-size:clamp(19px,3vw,26px);line-height:1.5}
+.bundle h3 em{font-style:normal;color:var(--yellow);font-size:1.2em}
+.bundle p{margin:0 auto;font-size:14px;opacity:.9;max-width:680px}
+
+/* simulator */
+.sim{margin-top:28px;border:3px solid var(--accent);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.sim h3{margin:0 0 6px;color:var(--navy)}
+.sim p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.sim label{font-weight:700;font-size:15px;display:block}
+.sim label b{font-size:26px;color:var(--accent)}
+.sim input[type=range]{width:100%;accent-color:var(--accent);margin:10px 0}
+.sim-opt{display:flex!important;align-items:center;gap:8px;font-size:14px!important;cursor:pointer}
+.sim-opt input{width:18px;height:18px;accent-color:var(--accent)}
+.sim-res{background:var(--accent-soft);border-radius:14px;padding:18px 20px}
+.sim-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:4px 0}
+.sim-row span{font-weight:700;white-space:nowrap}
+.sim-row b{font-size:32px;font-weight:900;color:var(--accent-dark);white-space:nowrap}
+.sim-row.n2 b{color:var(--navy)}
+.sim-res small{display:block;text-align:center;color:var(--muted);font-size:12px;margin-top:6px}
+.notes{margin-top:24px;font-size:12px;color:var(--muted)}
+.notes p{margin:3px 0}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.service{background:#fff;border-radius:14px;padding:20px 14px;text-align:center;border:1px solid var(--line)}
+.service .ico{font-size:32px}
+.service h4{margin:6px 0 2px;color:var(--navy);font-size:15px}
+.service p{margin:0;font-size:12px;color:var(--muted)}
+.softs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.softs span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:500}
+
+/* flow */
+.flow{max-width:760px;margin:0 auto}
+.step{display:grid;grid-template-columns:90px 1fr;gap:20px;background:#fff;border-radius:14px;padding:22px;box-shadow:0 6px 24px rgba(15,42,74,.08);position:relative;margin-bottom:34px}
+.step:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);border-left:18px solid transparent;border-right:18px solid transparent;border-top:16px solid var(--accent)}
+.step .n{background:var(--accent);color:#fff;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1.1}
+.step .n span{font-size:11px;letter-spacing:.15em}
+.step .n b{font-size:32px}
+.step h4{margin:0 0 4px;color:var(--navy);font-size:18px}
+.step p{margin:0;color:var(--muted);font-size:14px}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 48px 18px 56px;font-weight:700;color:var(--navy);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px}
+.faq summary::after{content:"＋";position:absolute;right:18px;top:18px;color:var(--accent);font-weight:900}
+.faq details[open] summary::after{content:"－"}
+.faq .a{padding:0 20px 18px 56px;position:relative;color:var(--muted)}
+.faq .a::before{content:"A";position:absolute;left:16px;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.faq .a p{margin:0}
+
+/* company */
+.company{max-width:760px;margin:0 auto;border-collapse:collapse;width:100%;background:#fff}
+.company th,.company td{border:1px solid var(--line);padding:14px 16px;text-align:left;font-size:15px}
+.company th{background:var(--bg-soft);width:30%;color:var(--navy);white-space:nowrap}
+
+/* footer */
+footer.lp{background:var(--navy);color:rgba(255,255,255,.8);padding:32px 0 28px;font-size:13px;text-align:center}
+footer.lp a{color:#fff}
+footer.lp .links{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-bottom:12px}
+footer.lp p{margin:4px 0}
+
+/* fixed bottom bar */
+.fixbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(15,42,74,.96);padding:10px 12px;display:none;transform:translateY(100%);transition:transform .25s}
+.fixbar.show{transform:none}
+.fixbar .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.fixbar .btn{padding:12px 8px;font-size:15px;box-shadow:none}
+.fixbar .btn-tel{background:#fff;color:var(--navy)}
+
+@media (max-width:820px){
+  section{padding:56px 0}
+  .hd-tel{display:none}
+  .problems,.plans,.sim,.cta-btns{grid-template-columns:1fr}
+  .services{grid-template-columns:repeat(2,1fr)}
+  .reason{grid-template-columns:1fr;text-align:center;padding:24px 20px}
+  .reason .no{margin:0 auto;width:96px;height:96px}
+  .reason .no b{font-size:36px}
+  .step{grid-template-columns:70px 1fr;gap:14px;padding:18px}
+  .plan.rec{order:-1}
+  .fixbar{display:block}
+  body{padding-bottom:72px}
+  .company th{width:34%}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .badges{gap:8px}
+  .badge{border-width:3px}
+  .plan .price b{font-size:60px}
+  .examples{padding:16px 10px}
+  .examples th,.examples td{padding:10px 8px;font-size:14px}
+  .sim{padding:20px 16px}
+  .sim-row b{font-size:26px}
+  .logo{font-size:16px}
+}
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1>🚀 kicho-daikou-lp</h1>
-    <p>Docker + nginx でデプロイ完了</p>
+
+<header class="lp">
+  <div class="wrap hd">
+    <a href="#top" class="logo"><span class="logo-mark">記</span><span>かんたん激安記帳代行<small>運営：税理士法人OKS岡山</small></span></a>
+    <div class="hd-right">
+      <a href="tel:0862368373" class="hd-tel"><b>086-236-8373</b><span>平日 9:00〜18:00（土日祝定休）</span></a>
+      <a href="https://kichou-daikou.samurai-hub.com/signup" class="btn btn-main btn-sm js-signup">無料で申し込む</a>
+    </div>
   </div>
-  <script async src="https://ai-app-studio.benefit-navi.com/static/log_analysis_track.js"></script>
+</header>
+
+<main id="top">
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-tags"><span class="o">税理士法人が運営</span><span>個人事業主・法人</span><span>全国オンライン対応</span></div>
+    <h1>記帳代行は<br><span class="big">1仕訳22円</span>から。<br>丸投げで、<wbr>とにかく安く。</h1>
+    <p class="lead">領収書・通帳・請求書を専用フォルダにアップするだけ。紙のまま郵送するだけでもOK。面倒な帳簿づけは、すべてプロにお任せください。</p>
+    <div class="badges">
+      <div class="badge"><span>1仕訳あたり</span><b>22<small>円〜</small></b><span>（税込）</span></div>
+      <div class="badge"><span>初期費用</span><b>0<small>円</small></b></div>
+      <div class="badge"><span>月額基本料</span><b>0<small>円</small></b></div>
+    </div>
+    <p class="hero-note">※ポイント制。先に購入したポイント（1pt＝1円）から、記帳した仕訳の分だけ差し引きます。</p>
+  </div>
+</section>
+
+<!-- ========== CTA 1 ========== -->
+<div class="cta">
+  <div class="wrap">
+    <p class="cta-head">お申し込み・お見積もりは<span class="orange">無料</span>です</p>
+    <p class="cta-sub">初期費用・月額基本料0円。使った仕訳の分だけ。</p>
+    <div class="cta-btns">
+      <a href="https://kichou-daikou.samurai-hub.com/signup" class="btn btn-main js-signup">今すぐ申し込む（無料）<small>メールアドレスとプランを入れるだけ</small></a>
+      <a href="tel:0862368373" class="tel-box"><span>お電話でのご相談</span><b>086-236-8373</b><small>平日 9:00〜18:00</small></a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PROBLEMS ========== -->
+<section>
+  <div class="wrap">
+    <div class="sh"><span class="en">PROBLEM</span><h2>こんなお悩み、<br>ありませんか？</h2></div>
+    <div class="problems">
+      <div class="problem">確定申告の時期になると、領収書の山にうんざりする</div>
+      <div class="problem">記帳を外注すると高そうで、なかなか頼めない</div>
+      <div class="problem">本業が忙しく、帳簿づけに時間を取られたくない</div>
+      <div class="problem">経理担当が辞めてしまい、記帳が止まっている</div>
+      <div class="problem">会計ソフトを入れたけど、使い方がよくわからない</div>
+      <div class="problem">数字がまとまらず、今の経営状況が見えない</div>
+    </div>
+    <div class="solve">
+      <div class="arrow"></div>
+      <p>その記帳、まるごと<br><span class="mark">「かんたん激安記帳代行」</span>に<br>お任せください！</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REASONS ========== -->
+<section class="soft">
+  <div class="wrap">
+    <div class="sh"><span class="en">REASON</span><h2>安くて安心な<br><span class="orange">4つの理由</span></h2>
+      <p>運営は税理士法人OKS岡山。ムダなコストを削り、品質を落とさずに安さを追求しています。</p></div>
+    <div class="reason"><div class="no"><span>REASON</span><b>01</b></div><div>
+      <h3>1仕訳22円〜の低価格</h3>
+      <p>店舗を持たない完全オンライン運営と、デジタル化した入力フローで人件費・固定費を削減。浮いたコストを料金に還元しています。</p></div></div>
+    <div class="reason"><div class="no"><span>REASON</span><b>02</b></div><div>
+      <h3>使った分だけのポイント制。<br>月額基本料0円</h3>
+      <p>ポイントを先に購入しておき、記帳した仕訳の分だけ差し引くしくみ。月額基本料も初期費用もかからず、取引が少ない月はポイントの減りも少なくて済みます。ポイントに有効期限はありません。</p></div></div>
+    <div class="reason"><div class="no"><span>REASON</span><b>03</b></div><div>
+      <h3>アップするだけ、送るだけ</h3>
+      <p>お客様専用のフォルダに写真やPDFをアップするだけ。撮影も面倒なら、紙のまま郵送するだけのプランもあります。仕分けや整理はこちらで行います。</p></div></div>
+    <div class="reason"><div class="no"><span>REASON</span><b>04</b></div><div>
+      <h3>税理士法人が運営。<br>複数のAIでチェック</h3>
+      <p>記帳した内容は複数のAIがそれぞれチェックし、科目・金額・日付の食い違いを洗い出します。決算や確定申告のご相談も、同じ税理士法人で承れます（別途お見積もり）。</p></div></div>
+  </div>
+</section>
+
+<!-- ========== CTA 2 ========== -->
+<div class="cta dark">
+  <div class="wrap">
+    <p class="cta-head">最短3営業日で納品。全国どこからでもOK</p>
+    <p class="cta-sub">お申し込みから納品まで、すべてオンラインで完結します。</p>
+    <div class="cta-btns">
+      <a href="https://kichou-daikou.samurai-hub.com/signup" class="btn btn-main js-signup">今すぐ申し込む（無料）</a>
+      <a href="https://kichou-daikou.samurai-hub.com/#contact" class="btn btn-sub js-contact">無料相談・お見積もり</a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PRICE ========== -->
+<section id="price">
+  <div class="wrap">
+    <div class="sh"><span class="en">PRICE</span><h2>選べる2つのプラン</h2>
+      <p>料金はポイント制。ポイント（1pt＝1円・税込）を先にご購入いただき、記帳した仕訳の分だけ差し引きます。</p></div>
+    <div class="plans">
+      <div class="plan rec">
+        <span class="tag">いちばんお得</span>
+        <h3>アップするだけプラン</h3>
+        <div class="for">専用フォルダに写真・PDFをアップする方に</div>
+        <div class="price"><b>22</b><small>pt / 1仕訳</small></div>
+        <div class="sub">1pt＝1円（税込22円）／月額基本料0円</div>
+        <ul>
+          <li>初期費用 0円</li>
+          <li>スマホで撮った写真・PDFをアップするだけ</li>
+          <li>領収書・通帳・カード明細・請求書の入力</li>
+          <li>試算表・総勘定元帳の納品</li>
+          <li>いつでも解約OK（解約金なし）</li>
+        </ul>
+        <a href="https://kichou-daikou.samurai-hub.com/signup?plan=upload" class="btn btn-main js-signup" data-plan="upload">このプランで申し込む</a>
+      </div>
+      <div class="plan">
+        <span class="tag n">紙のままでOK</span>
+        <h3>送るだけプラン</h3>
+        <div class="for">撮影やアップの手間をかけたくない方に</div>
+        <div class="price"><b>39</b><small>pt / 1仕訳</small></div>
+        <div class="sub">1pt＝1円（税込39円）／月額基本料0円</div>
+        <ul>
+          <li>初期費用 0円</li>
+          <li>紙の領収書・通帳コピーを郵送するだけ</li>
+          <li>仕分けもデータ化もこちらで対応</li>
+          <li>原本は記帳後に返送（送料はお客様負担）</li>
+          <li>試算表・総勘定元帳の納品</li>
+          <li>いつでも解約OK（解約金なし）</li>
+        </ul>
+        <a href="https://kichou-daikou.samurai-hub.com/signup?plan=mail" class="btn btn-sub js-signup" data-plan="mail">このプランで申し込む</a>
+      </div>
+    </div>
+
+    <div class="examples">
+      <h4>使うポイントの例（1pt＝1円・税込）</h4>
+      <table>
+        <thead><tr><th>仕訳数</th><td>アップするだけ</td><td>送るだけ</td></tr></thead>
+        <tbody>
+          <tr><th>10仕訳</th><td>220pt</td><td>390pt</td></tr>
+          <tr><th>50仕訳</th><td>1,100pt</td><td>1,950pt</td></tr>
+          <tr><th>100仕訳</th><td>2,200pt</td><td>3,900pt</td></tr>
+          <tr><th>300仕訳</th><td>6,600pt</td><td>11,700pt</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bundle">
+      <span class="lbl">顧問契約セット</span>
+      <h3>顧問契約とセットなら、記帳代行が<br><em>月100仕訳まで無料</em></h3>
+      <p>運営元の税理士法人OKS岡山と税務顧問契約を結んでいただくと、アップするだけプランの記帳代行が月100仕訳までポイントを使わずにご利用いただけます（101仕訳目からは1仕訳22pt）。決算・確定申告までまとめてお任せいただけます。</p>
+    </div>
+
+    <div class="sim">
+      <div>
+        <h3>かんたん料金シミュレーター</h3>
+        <p>月の仕訳数を動かすと、1か月で使うポイントの目安が表示されます。</p>
+        <label for="simRange">月の仕訳数：<b id="simN">80</b> 件</label>
+        <input type="range" id="simRange" min="5" max="500" step="5" value="80">
+        <label class="sim-opt"><input type="checkbox" id="simBundle"> 顧問契約とセットにする</label>
+      </div>
+      <div class="sim-res" aria-live="polite">
+        <div class="sim-row"><span>アップするだけ</span><b id="simUp">1,760pt</b></div>
+        <div class="sim-row n2"><span>送るだけ</span><b id="simMail">3,120pt</b></div>
+        <small>1か月に使うポイントのめやす（1pt＝1円・税込）</small>
+      </div>
+    </div>
+
+    <div class="notes">
+      <p>※1仕訳＝帳簿の1行（借方と貸方の1組）です。領収書1枚・通帳1行は通常1仕訳。税率が混ざったレシートや給与など、内訳を分ける取引は行数分になります。税抜経理で自動で作られる消費税の行は数えません。</p>
+      <p>※ポイントは1,000pt（1,000円）以上、100pt単位でご購入いただけます（銀行振込）。有効期限はなく、原則として払い戻しはできません（<a href="https://kichou-daikou.samurai-hub.com/tokushoho#shikin">資金決済法に基づく表示</a>）。</p>
+      <p>※送るだけプランの郵送料・返送料はお客様のご負担となります。</p>
+      <p>※顧問契約セットの無料枠（月100仕訳）はアップするだけプランが対象です。顧問料は別途お見積もりとなります。</p>
+      <p>※外貨取引・給与計算・年末調整・消費税の課税区分が複雑な取引などは別途お見積もりとなります。</p>
+      <p>※記帳代行の料金に、確定申告書の作成・提出などの税務代理は含まれません（運営元の税理士法人OKS岡山で別途承ります）。</p>
+      <p>※料金は予告なく変更する場合があります。最新の料金はお見積もり時にご案内します。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA 3 ========== -->
+<div class="cta">
+  <div class="wrap">
+    <p class="cta-head">まずは<span class="orange">必要な分だけ</span>、ポイントを購入して始められます</p>
+    <p class="cta-sub">1,000pt（1,000円）から。いつでも解約OK・解約金なし。</p>
+    <div class="cta-btns">
+      <a href="https://kichou-daikou.samurai-hub.com/signup" class="btn btn-main js-signup">今すぐ申し込む（無料）</a>
+      <a href="tel:0862368373" class="tel-box"><span>お電話でのご相談</span><b>086-236-8373</b><small>平日 9:00〜18:00</small></a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SERVICE ========== -->
+<section class="soft">
+  <div class="wrap">
+    <div class="sh"><span class="en">SERVICE</span><h2>お任せいただける業務</h2>
+      <p>日々の帳簿づけから、決算・申告前の帳簿整理までまとめて対応します。</p></div>
+    <div class="services">
+      <div class="service"><div class="ico">🧾</div><h4>領収書・レシート入力</h4><p>写真・PDFのアップでも郵送でもOK</p></div>
+      <div class="service"><div class="ico">🏦</div><h4>通帳・カード明細</h4><p>入出金をまとめて仕訳</p></div>
+      <div class="service"><div class="ico">📄</div><h4>請求書・売上管理</h4><p>売掛金・買掛金の整理</p></div>
+      <div class="service"><div class="ico">📊</div><h4>試算表・元帳の作成</h4><p>毎月の数字が一目でわかる</p></div>
+      <div class="service"><div class="ico">💴</div><h4>現金出納帳</h4><p>手書きの出納帳もデータ化</p></div>
+      <div class="service"><div class="ico">🗂️</div><h4>過去分のまとめ記帳</h4><p>溜まった数年分もご相談ください</p></div>
+      <div class="service"><div class="ico">💻</div><h4>会計ソフト入力</h4><p>お使いのソフトに直接入力</p></div>
+      <div class="service"><div class="ico">🤝</div><h4>税理士への引き継ぎ</h4><p>申告用の帳簿データをご用意</p></div>
+    </div>
+    <div class="softs" aria-label="対応会計ソフト">
+      <span>freee会計</span><span>マネーフォワード クラウド</span><span>弥生会計</span><span>やよいの青色申告</span><span>勘定奉行</span><span>Excel / CSV</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FLOW ========== -->
+<section>
+  <div class="wrap">
+    <div class="sh"><span class="en">FLOW</span><h2>ご依頼の流れ</h2>
+      <p>お申し込みから納品まで、すべてオンラインで完結します。</p></div>
+    <div class="flow">
+      <div class="step"><div class="n"><span>STEP</span><b>1</b></div><div><h4>お申し込み（無料）</h4><p>お申し込みページから、メールアドレスとプランを入力するだけ。お客様専用ページの登録案内をメールでお送りします。</p></div></div>
+      <div class="step"><div class="n"><span>STEP</span><b>2</b></div><div><h4>ポイントを購入</h4><p>お客様専用ページからポイントを購入（銀行振込）。初期費用・月額基本料はかかりません。</p></div></div>
+      <div class="step"><div class="n"><span>STEP</span><b>3</b></div><div><h4>資料をアップ・郵送</h4><p>領収書・通帳・カード明細などを専用フォルダにアップするだけ。送るだけプランなら紙のまま郵送するだけです。</p></div></div>
+      <div class="step"><div class="n"><span>STEP</span><b>4</b></div><div><h4>記帳・納品</h4><p>最短3営業日で記帳し、試算表などのデータを納品します。使ったポイントと残りのポイントもお知らせします。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="soft">
+  <div class="wrap">
+    <div class="sh"><span class="en">FAQ</span><h2>よくある質問</h2></div>
+    <div class="faq">
+      <details><summary>本当に1仕訳22円でお願いできますか？</summary><div class="a"><p>はい。料金はポイント制で、1pt＝1円（税込）です。アップするだけプランは1仕訳22pt、郵送の送るだけプランは1仕訳39ptを、お持ちのポイントから差し引きます。月額基本料や最低利用料金はありません。外貨取引など特殊な取引が多い場合は、事前にお見積もりのうえでご案内します。</p></div></details>
+      <details><summary>「1仕訳」はどう数えますか？</summary><div class="a"><p>1仕訳＝帳簿の1行（借方と貸方の1組）です。領収書1枚・通帳1行は通常1仕訳。税率が混ざったレシートや給与など、内訳を分ける取引は行数分になります。税抜経理で自動で作られる消費税の行は数えません。例えば、8%と10%の商品が混ざったスーパーのレシートは2仕訳、天引きのある給与の支払いは2仕訳です。</p></div></details>
+      <details><summary>ポイントはどうやって買いますか？有効期限は？</summary><div class="a"><p>1,000pt（1,000円）以上、100pt単位でご購入いただけます（例：1,000pt・1,500pt・2,300pt）。お支払いは銀行振込です（クレジットカード決済は準備中です）。ポイントに有効期限はありません。残りのポイントは納品のたびにお知らせするほか、お問い合わせいただければいつでもお答えします。</p></div></details>
+      <details><summary>資料はどうやって渡せばいいですか？</summary><div class="a"><p>ご契約後にお客様専用のフォルダ（ログインページ）をご案内します。そこへ資料をアップしていただくだけです。スマホで撮影した写真やPDFなど、データであればそのままアップできます。撮影やアップが面倒な方は、紙のまま郵送するだけの「送るだけプラン」（1仕訳39pt）もお選びいただけます。</p></div></details>
+      <details><summary>遠方ですが依頼できますか？</summary><div class="a"><p>全国どこからでもご依頼いただけます。資料は専用フォルダへのアップ、または郵送で送っていただくだけ。ご質問やご連絡もオンラインで完結します。</p></div></details>
+      <details><summary>確定申告書の作成や提出もお願いできますか？</summary><div class="a"><p>申告書の作成・提出などの税務代理は、税理士法により税理士だけが行える業務です。記帳代行の料金には申告書の作成・提出は含まれませんが、運営元の税理士法人OKS岡山で別途承ることができます。お付き合いのある税理士さんへ帳簿データをお渡しすることも可能です。</p></div></details>
+      <details><summary>溜まった過去の分もお願いできますか？</summary><div class="a"><p>はい、数年分のまとめ記帳にも対応しています。量や期限によって料金・納期が変わりますので、まずはお気軽にご相談ください。</p></div></details>
+      <details><summary>情報の取り扱いは大丈夫ですか？</summary><div class="a"><p>お預かりした資料は業務の目的以外には使用せず、スタッフとは秘密保持契約を結んでいます。データは通信が暗号化された環境で管理しています。</p></div></details>
+      <details><summary>途中で解約できますか？</summary><div class="a"><p>いつでも解約できます。月額基本料も解約金もかかりません。なお、ご購入いただいたポイントは、法令で定める場合を除き払い戻しできませんので、必要な分だけご購入ください。</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FINAL CTA ========== -->
+<div class="cta dark">
+  <div class="wrap">
+    <p class="cta-head">記帳の悩みは、今日で終わりにしませんか？</p>
+    <p class="cta-sub">お見積もり・ご相談は無料です。無理な営業は一切いたしません。</p>
+    <div class="cta-btns">
+      <a href="https://kichou-daikou.samurai-hub.com/signup" class="btn btn-main js-signup">今すぐ申し込む（無料）</a>
+      <a href="https://kichou-daikou.samurai-hub.com/#contact" class="btn btn-sub js-contact">無料相談・お見積もり</a>
+      <a href="tel:0862368373" class="tel-box full"><span>お電話でのご相談（平日 9:00〜18:00）</span><b>086-236-8373</b></a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== COMPANY ========== -->
+<section>
+  <div class="wrap">
+    <div class="sh"><span class="en">COMPANY</span><h2>運営者情報</h2></div>
+    <table class="company">
+      <tr><th>サービス名</th><td>かんたん激安記帳代行</td></tr>
+      <tr><th>運営</th><td><a href="https://tax-lawyer.biz/" target="_blank" rel="noopener">税理士法人OKS岡山</a></td></tr>
+      <tr><th>所長</th><td>浅山 直希</td></tr>
+      <tr><th>所属</th><td>中国税理士会</td></tr>
+      <tr><th>所在地</th><td>岡山県岡山市北区今8-14-13 ベスグロビル3階</td></tr>
+      <tr><th>TEL</th><td><a href="tel:0862368373">086-236-8373</a></td></tr>
+      <tr><th>営業時間</th><td>平日 9:00〜18:00（土日祝定休）</td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer class="lp">
+  <div class="wrap">
+    <div class="links">
+      <a href="https://kichou-daikou.samurai-hub.com/">公式サイト</a>
+      <a href="https://kichou-daikou.samurai-hub.com/terms">利用規約</a>
+      <a href="https://kichou-daikou.samurai-hub.com/tokushoho">特定商取引法に基づく表記</a>
+      <a href="https://kichou-daikou.samurai-hub.com/tokushoho#shikin">資金決済法に基づく表示</a>
+    </div>
+    <p>※記帳代行は税務代理・税務書類の作成を含みません。</p>
+    <p>&copy; <span id="year"></span> かんたん激安記帳代行（税理士法人OKS岡山）</p>
+  </div>
+</footer>
+
+<div class="fixbar" id="fixbar">
+  <div class="in">
+    <a href="tel:0862368373" class="btn btn-tel">📞 電話で相談</a>
+    <a href="https://kichou-daikou.samurai-hub.com/signup" class="btn btn-main js-signup">今すぐ申し込む（無料）</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // 広告の計測パラメータ（utm_* / gclid など）を申し込み・相談リンクへ引き継ぐ
+  var q = new URLSearchParams(location.search), keep = [];
+  q.forEach(function(v,k){ if (/^(utm_|gclid$|gad_|fbclid$|yclid$)/.test(k)) keep.push([k,v]); });
+  if (keep.length){
+    document.querySelectorAll('.js-signup,.js-contact').forEach(function(a){
+      var u = new URL(a.href);
+      keep.forEach(function(p){ u.searchParams.set(p[0], p[1]); });
+      a.href = u.toString();
+    });
+  }
+
+  // スマホ下部の固定ボタン：ファーストビューを過ぎたら表示
+  var bar = document.getElementById('fixbar'), hero = document.querySelector('.hero');
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ bar.classList.toggle('show', !es[0].isIntersecting); }).observe(hero);
+  } else { bar.classList.add('show'); }
+
+  // 料金シミュレーター（料金を変えたらここも変更）
+  var UP = 22, MAIL = 39, BUNDLE_FREE = 100;
+  var r = document.getElementById('simRange'), b = document.getElementById('simBundle');
+  function fmt(n){ return n.toLocaleString('ja-JP') + 'pt'; }
+  function calc(){
+    var n = +r.value;
+    document.getElementById('simN').textContent = n;
+    document.getElementById('simUp').textContent = fmt(Math.max(0, n - (b.checked ? BUNDLE_FREE : 0)) * UP);
+    document.getElementById('simMail').textContent = fmt(n * MAIL);
+  }
+  r.addEventListener('input', calc); b.addEventListener('change', calc); calc();
+})();
+</script>
+<script async src="https://ai-app-studio.benefit-navi.com/static/log_analysis_track.js"></script>
 </body>
 </html>
